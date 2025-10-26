@@ -1,11 +1,13 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Plus, Users, FileText, BarChart3, CheckCircle, Clock, AlertCircle, GraduationCap, BookOpen, Trophy } from "lucide-react"
 
 export function TeacherView() {
+  const router = useRouter()
   const [showCreateAssignment, setShowCreateAssignment] = useState(false)
 
   return (
@@ -101,10 +103,88 @@ export function TeacherView() {
         </div>
       </section>
 
+      <section className="animate-slide-up" style={{ animationDelay: "150ms" }}>
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-semibold">Active Assignments</h3>
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="text-xs"
+            onClick={() => router.push('/teacher/assignments')}
+          >
+            View All
+          </Button>
+        </div>
+        <div className="mt-3 grid gap-3 md:grid-cols-3 lg:grid-cols-4">
+          {[
+            {
+              title: "RAG Model Project",
+              course: "AI 101",
+              dueDate: "Oct 30",
+              totalStudents: 28,
+              submitted: 18,
+              color: "from-blue-500 to-cyan-500",
+            },
+            {
+              title: "Physics Lab Report",
+              course: "Physics 201",
+              dueDate: "Oct 28",
+              totalStudents: 32,
+              submitted: 28,
+              color: "from-purple-500 to-pink-500",
+            },
+            {
+              title: "Chemistry Quiz",
+              course: "Chemistry 150",
+              dueDate: "Nov 2",
+              totalStudents: 25,
+              submitted: 12,
+              color: "from-green-500 to-emerald-500",
+            },
+          ].map((assignment, idx) => {
+            const completionPercentage = Math.round((assignment.submitted / assignment.totalStudents) * 100)
+            return (
+              <Card
+                key={idx}
+                className="p-3 hover:shadow-md transition-all duration-300 border-l-2 border-l-primary"
+              >
+                <div>
+                  <h4 className="font-semibold text-sm line-clamp-1">{assignment.title}</h4>
+                  <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{assignment.course}</p>
+                  <div className="mt-2">
+                    <span className="text-xs text-muted-foreground">Due: {assignment.dueDate}</span>
+                  </div>
+                </div>
+                
+                <div className="space-y-1.5 mt-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">Progress</span>
+                    <span className="font-semibold">
+                      {assignment.submitted}/{assignment.totalStudents}
+                    </span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
+                    <div
+                      className={`h-full bg-gradient-to-r ${assignment.color} transition-all duration-500`}
+                      style={{ width: `${completionPercentage}%` }}
+                    />
+                  </div>
+                  <p className="text-xs text-center font-medium text-muted-foreground">{completionPercentage}%</p>
+                </div>
+              </Card>
+            )
+          })}
+        </div>
+      </section>
+
       <section className="animate-slide-up" style={{ animationDelay: "200ms" }}>
         <div className="flex items-center justify-between">
           <h3 id="courses-heading" className="text-xl font-semibold">Your Courses</h3>
-          <Button variant="ghost" size="sm">
+          <Button 
+            variant="ghost" 
+            size="sm"
+            onClick={() => router.push('/teacher/courses')}
+          >
             View All Courses
           </Button>
         </div>
@@ -176,7 +256,11 @@ export function TeacherView() {
       <section className="animate-slide-up" style={{ animationDelay: "300ms" }}>
         <div className="flex items-center justify-between">
           <h3 id="submissions-heading" className="text-xl font-semibold">Recent Submissions</h3>
-          <Button variant="ghost" size="sm">
+          <Button 
+            variant="ghost" 
+            size="sm"
+            onClick={() => router.push('/teacher/submissions')}
+          >
             View All
           </Button>
         </div>
@@ -244,7 +328,11 @@ export function TeacherView() {
       <section className="animate-slide-up" style={{ animationDelay: "400ms" }}>
         <div className="flex items-center justify-between">
           <h3 id="analytics-heading" className="text-xl font-semibold">Class Analytics</h3>
-          <Button variant="ghost" size="sm">
+          <Button 
+            variant="ghost" 
+            size="sm"
+            onClick={() => router.push('/teacher/student-analytics')}
+          >
             <BarChart3 className="mr-2 h-4 w-4" />
             Detailed Report
           </Button>
@@ -271,36 +359,81 @@ export function TeacherView() {
       </section>
 
       <section className="animate-slide-up" style={{ animationDelay: "500ms" }}>
-        <h3 className="mb-4 text-xl font-semibold">Pending Tasks</h3>
-        <Card className="p-6 border-t-4 border-t-red-500">
-          <div className="space-y-3">
-            {[
-              { task: "Grade 5 pending submissions", priority: "high", dueIn: "Today" },
-              { task: "Review student feedback forms", priority: "medium", dueIn: "Tomorrow" },
-              { task: "Prepare next week's materials", priority: "low", dueIn: "3 days" },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-between rounded-lg border border-border p-4 hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors"
-              >
-                <div className="flex items-start gap-3">
-                  {item.priority === "high" ? (
-                    <AlertCircle className="h-5 w-5 text-red-600 dark:text-red-400 mt-0.5" />
-                  ) : (
-                    <CheckCircle className="h-5 w-5 text-muted-foreground mt-0.5" />
-                  )}
-                  <div>
-                    <p className="font-medium">{item.task}</p>
-                    <p className="text-xs text-muted-foreground">{item.dueIn}</p>
+        <div className="flex items-center justify-between">
+          <h3 className="text-xl font-semibold">Recent Feedbacks</h3>
+          <Button variant="ghost" size="sm">
+            View All
+          </Button>
+        </div>
+        <div className="mt-4 grid gap-3">
+          {[
+            {
+              student: "Sarah Johnson",
+              course: "Mathematics 101",
+              feedback: "The lecture on differential equations was very clear and helpful. Would love more practice problems!",
+              rating: 5,
+              date: "2 hours ago",
+              avatar: "SJ",
+            },
+            {
+              student: "Michael Chen",
+              course: "Physics 201",
+              feedback: "Great explanation of quantum mechanics. The visual demonstrations really helped me understand the concepts better.",
+              rating: 5,
+              date: "5 hours ago",
+              avatar: "MC",
+            },
+            {
+              student: "Emma Williams",
+              course: "Chemistry 150",
+              feedback: "The lab experiment was interesting, but I think we need more time to complete the analysis section.",
+              rating: 4,
+              date: "1 day ago",
+              avatar: "EW",
+            },
+          ].map((feedback, idx) => (
+            <Card
+              key={idx}
+              className="p-4 hover:shadow-lg transition-all duration-300 border-t-2 border-t-yellow-500"
+            >
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">
+                  {feedback.avatar}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between mb-1">
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-semibold text-sm truncate">{feedback.student}</h4>
+                      <p className="text-xs text-muted-foreground truncate">{feedback.course}</p>
+                    </div>
+                    <div className="text-right flex-shrink-0 ml-2">
+                      <div className="flex items-center gap-0.5 mb-0.5">
+                        {Array.from({ length: feedback.rating }).map((_, i) => (
+                          <span key={i} className="text-yellow-500 text-xs">★</span>
+                        ))}
+                        {Array.from({ length: 5 - feedback.rating }).map((_, i) => (
+                          <span key={i} className="text-gray-300 dark:text-gray-600 text-xs">★</span>
+                        ))}
+                      </div>
+                      <p className="text-xs text-muted-foreground">{feedback.date}</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-foreground leading-relaxed bg-muted/50 p-2 rounded-lg line-clamp-2">
+                    "{feedback.feedback}"
+                  </p>
+                  <div className="flex gap-2 mt-2">
+                    <Button variant="outline" size="sm" className="h-7 text-xs">
+                      Reply
+                    </Button>
+                    <Button variant="ghost" size="sm" className="h-7 text-xs">
+                      Mark as Read
+                    </Button>
                   </div>
                 </div>
-                <Button variant="outline" size="sm" className="bg-transparent hover:bg-muted">
-                  Start
-                </Button>
               </div>
-            ))}
-          </div>
-        </Card>
+            </Card>
+          ))}
+        </div>
       </section>
     </div>
   )

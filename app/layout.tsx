@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
 import { PageTransition } from '@/components/page-transition'
+import { AuthProvider } from '@/hooks/use-auth'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -23,9 +24,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`font-sans antialiased`}>
         <ThemeProvider>
-          <PageTransition>
-            {children}
-          </PageTransition>
+          <AuthProvider>
+            <PageTransition>
+              {children}
+            </PageTransition>
+          </AuthProvider>
           <Analytics />
         </ThemeProvider>
       </body>

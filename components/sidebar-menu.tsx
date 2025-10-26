@@ -13,6 +13,10 @@ import {
   HelpCircle,
   MessageSquare,
   ChevronRight,
+  GraduationCap,
+  Send,
+  FolderOpen,
+  ClipboardList,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
 
@@ -67,26 +71,44 @@ export function SidebarMenu({ role }: SidebarMenuProps) {
     {
       icon: LayoutDashboard,
       label: "Dashboard",
-      path: "#",
+      path: "/teacher",
       description: "Overview of your classes",
     },
     {
-      icon: FileText,
-      label: "Assignments",
-      path: "/teacher-assignments",
-      description: "Manage assignments",
+      icon: GraduationCap,
+      label: "Courses",
+      path: "/teacher/courses",
+      description: "View all active courses/subjects",
     },
     {
-      icon: BookOpen,
-      label: "Study Materials",
-      path: "/teacher-materials",
-      description: "Upload & manage materials",
+      icon: ClipboardList,
+      label: "Assignments",
+      path: "/teacher/assignments",
+      description: "View & manage all assignments",
+    },
+    {
+      icon: Send,
+      label: "Submissions",
+      path: "/teacher/submissions",
+      description: "View all student submissions",
+    },
+    {
+      icon: FolderOpen,
+      label: "Study Material",
+      path: "/teacher/study-materials",
+      description: "View uploaded study materials",
+    },
+    {
+      icon: MessageSquare,
+      label: "Feedback Review",
+      path: "/teacher/feedbacks",
+      description: "View all student feedbacks",
     },
     {
       icon: BarChart3,
       label: "Student Analytics",
-      path: "/student-analytics",
-      description: "View student performance",
+      path: "/teacher/student-analytics",
+      description: "View student performance & analytics",
     },
   ]
 

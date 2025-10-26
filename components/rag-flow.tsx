@@ -266,28 +266,32 @@ export function RAGFlow() {
 
   const content = (
     <div 
-      ref={containerRef} 
-      className="!fixed bottom-8 left-1/2 !z-50 -translate-x-1/2"
-      style={{ position: 'fixed', bottom: '2rem', left: '50%', transform: 'translateX(-50%)', zIndex: 9999 }}
+      className="fixed inset-0 z-[9999] pointer-events-none"
+      style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 9999 }}
     >
-      {/* Configuration Modal - Step 1 */}
-      {isOpen && currentView === "config" && (
-        <div className="mb-4 w-[500px] animate-fade-in">
-          <Card className="p-5 shadow-2xl border-2 border-primary/20 bg-card">
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-semibold">Configure Search</h3>
-              <Button variant="ghost" size="icon" onClick={handleClose}>
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
+      <div 
+        ref={containerRef}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-auto"
+        style={{ position: 'absolute', bottom: '2rem', left: '50%', transform: 'translateX(-50%)' }}
+      >
+        {/* Configuration Modal - Step 1 */}
+        {isOpen && currentView === "config" && (
+          <div className="mb-4 w-[500px] animate-fade-in">
+            <Card className="p-5 shadow-2xl border-2 border-primary/20 bg-card">
+              <div className="mb-4 flex items-center justify-between">
+                <h3 className="text-base font-semibold">Configure Search</h3>
+                <Button variant="ghost" size="icon" onClick={handleClose}>
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
 
-            <div className="space-y-4">
-              {/* Document Selection Section */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Label className="text-sm font-semibold">Select Documents</Label>
-                  <Button
-                    type="button"
+              <div className="space-y-4">
+                {/* Document Selection Section */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Label className="text-sm font-semibold">Select Documents</Label>
+                    <Button
+                      type="button"
                     variant="ghost"
                     size="sm"
                     onClick={handleSelectAll}
@@ -498,6 +502,7 @@ export function RAGFlow() {
           <Search className="h-6 w-6" />
         </Button>
       )}
+      </div>
     </div>
   )
 

@@ -4,13 +4,13 @@ import { useTheme } from "./theme-provider"
 import { Button } from "@/components/ui/button"
 import { Moon, Sun } from "lucide-react"
 import { SidebarMenu } from "./sidebar-menu"
+import { ProfileDropdown } from "./profile-dropdown"
 
 interface TopBarProps {
   role: "student" | "teacher"
-  onRoleChange: (role: "student" | "teacher") => void
 }
 
-export function TopBar({ role, onRoleChange }: TopBarProps) {
+export function TopBar({ role }: TopBarProps) {
   const { theme, toggleTheme } = useTheme()
 
   const scrollToSection = (sectionId: string) => {
@@ -54,40 +54,8 @@ export function TopBar({ role, onRoleChange }: TopBarProps) {
             </h1>
           </div>
 
-          {/* Role Selector */}
-          <nav className="hidden sm:flex gap-2 ml-4" role="tablist" aria-label="User role selection">
-            <Button
-              variant={role === "student" ? "default" : "outline"}
-              onClick={() => onRoleChange("student")}
-              className={`text-sm ${
-                role === "student"
-                  ? "bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white"
-                  : "hover:bg-muted"
-              }`}
-              role="tab"
-              aria-selected={role === "student"}
-              aria-label="Switch to student view"
-            >
-              Student
-            </Button>
-            <Button
-              variant={role === "teacher" ? "default" : "outline"}
-              onClick={() => onRoleChange("teacher")}
-              className={`text-sm ${
-                role === "teacher"
-                  ? "bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white"
-                  : "hover:bg-muted"
-              }`}
-              role="tab"
-              aria-selected={role === "teacher"}
-              aria-label="Switch to teacher view"
-            >
-              Teacher
-            </Button>
-          </nav>
-
           {/* Section Navigation */}
-          <nav className="hidden lg:flex gap-1" aria-label="Page section navigation">
+          <nav className="hidden lg:flex gap-1 ml-4" aria-label="Page section navigation">
             {navItems.map((item) => (
               <Button
                 key={item.id}
@@ -102,16 +70,22 @@ export function TopBar({ role, onRoleChange }: TopBarProps) {
           </nav>
         </div>
 
-        {/* Theme Toggle */}
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-          className="hover:bg-gray-100 dark:hover:bg-muted transition-colors text-gray-700 dark:text-foreground"
-        >
-          {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
-        </Button>
+        {/* Right Side Actions */}
+        <div className="flex items-center gap-2">
+          {/* Theme Toggle */}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            className="hover:bg-gray-100 dark:hover:bg-muted transition-colors text-gray-700 dark:text-foreground"
+          >
+            {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+          </Button>
+
+          {/* Profile Dropdown */}
+          <ProfileDropdown />
+        </div>
       </div>
     </header>
   )

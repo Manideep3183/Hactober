@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useMemo, useCallback } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -28,7 +28,7 @@ export default function MaterialsPage() {
   const [selectedType, setSelectedType] = useState<string>("all")
   const [viewingMaterial, setViewingMaterial] = useState<number | null>(null)
 
-  const materials = [
+  const materials = useMemo(() => [
     {
       id: 1,
       title: "Calculus Integration Techniques",
@@ -107,27 +107,33 @@ export default function MaterialsPage() {
       topics: ["Vectors", "Matrices", "Determinants", "Eigenvalues"],
       downloads: 38,
     },
-  ]
+  ], [])
 
-  const filteredMaterials = materials.filter((material) => {
-    const matchesSearch =
-      material.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      material.course.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      material.topics.some((topic) => topic.toLowerCase().includes(searchQuery.toLowerCase()))
-    const matchesType = selectedType === "all" || material.type.toLowerCase() === selectedType.toLowerCase()
-    return matchesSearch && matchesType
-  })
+  const filteredMaterials = useMemo(() => 
+    materials.filter((material) => {
+      const matchesSearch =
+        material.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        material.course.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        material.topics.some((topic) => topic.toLowerCase().includes(searchQuery.toLowerCase()))
+      const matchesType = selectedType === "all" || material.type.toLowerCase() === selectedType.toLowerCase()
+      return matchesSearch && matchesType
+    }),
+    [materials, searchQuery, selectedType]
+  )
 
-  const handleDownload = (material: any) => {
+  const handleDownload = useCallback((material: any) => {
     console.log(`Downloading: ${material.title}`)
     // Implement actual download logic
-  }
+  }, [])
 
-  const handleView = (materialId: number) => {
+  const handleView = useCallback((materialId: number) => {
     setViewingMaterial(materialId)
-  }
+  }, [])
 
-  const currentMaterial = materials.find((m) => m.id === viewingMaterial)
+  const currentMaterial = useMemo(() => 
+    materials.find((m) => m.id === viewingMaterial),
+    [materials, viewingMaterial]
+  )
 
   return (
     <div className="min-h-screen bg-background">

@@ -11,15 +11,15 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     setIsTransitioning(true)
     const timeout = setTimeout(() => {
       setIsTransitioning(false)
-    }, 150)
+    }, 100) // Reduced from 150ms to 100ms for faster transitions
 
     return () => clearTimeout(timeout)
   }, [pathname])
 
   return (
     <div
-      className={`transition-all duration-300 ease-in-out ${
-        isTransitioning ? "opacity-0 translate-y-2" : "opacity-100 translate-y-0"
+      className={`transition-all duration-200 ease-out ${
+        isTransitioning ? "opacity-0" : "opacity-100"
       }`}
     >
       {children}

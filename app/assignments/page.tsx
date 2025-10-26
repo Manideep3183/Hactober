@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -26,7 +26,7 @@ export default function AssignmentsPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [filterStatus, setFilterStatus] = useState<"all" | "pending" | "completed">("all")
 
-  const assignments = [
+  const assignments = useMemo(() => [
     {
       id: 1,
       title: "Math Problem Set - Chapter 5",
@@ -93,18 +93,21 @@ export default function AssignmentsPage() {
       points: 120,
       type: "Presentation",
     },
-  ]
+  ], [])
 
-  const filteredAssignments = assignments.filter((assignment) => {
-    const matchesSearch =
-      assignment.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      assignment.course.toLowerCase().includes(searchQuery.toLowerCase())
-    const matchesFilter =
-      filterStatus === "all" ||
-      (filterStatus === "pending" && assignment.status === "pending") ||
-      (filterStatus === "completed" && assignment.status === "completed")
-    return matchesSearch && matchesFilter
-  })
+  const filteredAssignments = useMemo(() => 
+    assignments.filter((assignment) => {
+      const matchesSearch =
+        assignment.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        assignment.course.toLowerCase().includes(searchQuery.toLowerCase())
+      const matchesFilter =
+        filterStatus === "all" ||
+        (filterStatus === "pending" && assignment.status === "pending") ||
+        (filterStatus === "completed" && assignment.status === "completed")
+      return matchesSearch && matchesFilter
+    }),
+    [assignments, searchQuery, filterStatus]
+  )
 
   const getStatusColor = (daysLeft: number, status: string) => {
     if (status === "completed") return "text-blue-700 dark:text-primary"

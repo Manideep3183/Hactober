@@ -1,57 +1,45 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { Suspense, lazy } from "react"
 import { TopBar } from "./top-bar"
-import { StudentView } from "./student-view"
-import { TeacherView } from "./teacher-view"
-import { RAGFlow } from "./rag-flow"
-import { ScoutAssistant } from "./scout-assistant"
+import { Skeleton } from "./ui/skeleton"
 
-type UserRole = "student" | "teacher"
+// Dynamic imports for heavy components
+const StudentView = lazy(() => import("./student-view").then(mod => ({ default: mod.StudentView })))
+const RAGFlow = lazy(() => import("./rag-flow").then(mod => ({ default: mod.RAGFlow })))
+const ScoutAssistant = lazy(() => import("./scout-assistant").then(mod => ({ default: mod.ScoutAssistant })))
+
+// Loading skeleton component
+function DashboardSkeleton() {
+  return (
+    <div className="space-y-8 p-6 animate-pulse">
+      <div className="h-48 bg-muted rounded-2xl" />
+      <div className="h-64 bg-muted rounded-xl" />
+      <div className="h-64 bg-muted rounded-xl" />
+    </div>
+  )
+}
 
 export function DashboardPage() {
-  const [role, setRole] = useState<UserRole>("student")
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    // In production, this would come from authentication
-    // For demo, we'll use localStorage or default to student
-    const savedRole = localStorage.getItem("userRole") as UserRole | null
-    if (savedRole) {
-      setRole(savedRole)
-    }
-    setMounted(true)
-  }, [])
-
-  const handleRoleChange = (newRole: UserRole) => {
-    setRole(newRole)
-    localStorage.setItem("userRole", newRole)
-    // Announce role change to screen readers
-    const announcement = `Switched to ${newRole} view`
-    const ariaLive = document.createElement("div")
-    ariaLive.setAttribute("role", "status")
-    ariaLive.setAttribute("aria-live", "polite")
-    ariaLive.className = "sr-only"
-    ariaLive.textContent = announcement
-    document.body.appendChild(ariaLive)
-    setTimeout(() => ariaLive.remove(), 1000)
-  }
-
-  if (!mounted) return null
-
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <TopBar role={role} onRoleChange={handleRoleChange} />
+      <TopBar role="student" />
 
       <main className="flex-1" role="main">
-        {role === "student" ? <StudentView /> : <TeacherView />}
+        <Suspense fallback={<DashboardSkeleton />}>
+          <StudentView />
+        </Suspense>
       </main>
 
-      {/* RAG Flow - Sticky bottom-center button */}
-      <RAGFlow />
+      {/* RAG Flow - Sticky bottom-center button - Loaded lazily */}
+      <Suspense fallback={null}>
+        <RAGFlow />
+      </Suspense>
 
-      {/* Scout Assistant - Chatbot */}
-      <ScoutAssistant />
+      {/* Scout Assistant - Chatbot - Loaded lazily */}
+      <Suspense fallback={null}>
+        <ScoutAssistant />
+      </Suspense>
     </div>
   )
 }
